@@ -13,8 +13,8 @@ export function useThrottle<T extends (...args: any[]) => any>(
   limit: number
 ): T {
   const inThrottle = useRef<boolean>(false);
-  const lastFunc = useRef<NodeJS.Timeout>();
-  const lastRan = useRef<number>();
+  const lastFunc = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const lastRan = useRef<number | undefined>(undefined);
 
   const throttledCallback = useCallback(
     (...args: Parameters<T>) => {

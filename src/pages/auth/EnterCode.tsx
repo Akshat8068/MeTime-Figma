@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { z } from "zod";
-import PageHeader from "@/components/UI/PageHeader";
+import PageHeader from "@/components/ui/PageHeader";
 import { FormBuilder } from "@/components/common/FormBuilder";
 import { mockAuthService } from "@/utils/mockAuth";
 import { login } from "@/store/slices/authSlice";

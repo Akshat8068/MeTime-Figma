@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Upload, X, File, Image, FileText, Video, Music } from 'lucide-react';
 
@@ -89,7 +89,7 @@ export function FileUpload({
 
   const simulateUpload = (fileId: string) => {
     const interval = setInterval(() => {
-      setUploadedFiles((prev) => 
+      setUploadedFiles((prev) =>
         prev.map((file) => {
           if (file.id === fileId) {
             const newProgress = Math.min(file.progress + Math.random() * 30, 100);
@@ -136,15 +136,15 @@ export function FileUpload({
         {...getRootProps()}
         className={cn(
           'border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors',
-          isDragActive 
-            ? 'border-primary bg-primary/5' 
+          isDragActive
+            ? 'border-primary bg-primary/5'
             : 'border-muted-foreground/25 hover:border-muted-foreground/50',
           disabled && 'cursor-not-allowed opacity-50'
         )}
       >
         <input {...getInputProps()} />
         <Upload className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
-        
+
         {isDragActive ? (
           <p className="text-lg">Drop the files here...</p>
         ) : (
@@ -197,7 +197,7 @@ export function FileUpload({
                     <p className="text-xs text-muted-foreground">
                       {(uploadedFile.file.size / 1024 / 1024).toFixed(2)} MB
                     </p>
-                    
+
                     {/* Progress Bar */}
                     {uploadedFile.status === 'uploading' && (
                       <div className="mt-2">
@@ -207,11 +207,11 @@ export function FileUpload({
                         </p>
                       </div>
                     )}
-                    
+
                     {uploadedFile.status === 'completed' && (
                       <p className="text-xs text-green-600 mt-1">Upload complete</p>
                     )}
-                    
+
                     {uploadedFile.status === 'error' && (
                       <p className="text-xs text-red-600 mt-1">Upload failed</p>
                     )}

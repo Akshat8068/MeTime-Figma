@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { 
-  Home, 
-  Users, 
-  Settings, 
-  BarChart3, 
-  FileText, 
+import {
+  Home,
+  Users,
+  Settings,
+  BarChart3,
+  FileText,
   UserCog,
   ChevronLeft,
   ChevronRight,
@@ -26,7 +26,6 @@ import {
   Download,
   Archive,
   Monitor,
-  Smartphone,
   Key
 } from 'lucide-react';
 
@@ -51,8 +50,8 @@ interface NavItem {
 
 const navigation: NavItem[] = [
   { name: 'Dashboard', href: '/dashboard', icon: Home },
-  { 
-    name: 'Analytics', 
+  {
+    name: 'Analytics',
     icon: BarChart3,
     children: [
       { name: 'Overview', href: '/analytics', icon: Activity },
@@ -61,8 +60,8 @@ const navigation: NavItem[] = [
       { name: 'Performance', href: '/analytics/performance', icon: Zap },
     ]
   },
-  { 
-    name: 'User Management', 
+  {
+    name: 'User Management',
     icon: Users,
     adminOnly: true,
     children: [
@@ -72,8 +71,8 @@ const navigation: NavItem[] = [
       { name: 'User Groups', href: '/users/groups', icon: Archive },
     ]
   },
-  { 
-    name: 'Content', 
+  {
+    name: 'Content',
     icon: FileText,
     children: [
       { name: 'Posts', href: '/content/posts', icon: FileText },
@@ -82,8 +81,8 @@ const navigation: NavItem[] = [
       { name: 'Tags', href: '/content/tags', icon: Archive },
     ]
   },
-  { 
-    name: 'E-commerce', 
+  {
+    name: 'E-commerce',
     icon: CreditCard,
     children: [
       { name: 'Products', href: '/ecommerce/products', icon: Archive },
@@ -92,8 +91,8 @@ const navigation: NavItem[] = [
       { name: 'Inventory', href: '/ecommerce/inventory', icon: Database },
     ]
   },
-  { 
-    name: 'Communication', 
+  {
+    name: 'Communication',
     icon: Mail,
     children: [
       { name: 'Messages', href: '/communication/messages', icon: Mail, badge: '5' },
@@ -103,8 +102,8 @@ const navigation: NavItem[] = [
     ]
   },
   { name: 'Calendar', href: '/calendar', icon: Calendar },
-  { 
-    name: 'Tools', 
+  {
+    name: 'Tools',
     icon: Settings,
     children: [
       { name: 'Search', href: '/tools/search', icon: Search },
@@ -114,8 +113,8 @@ const navigation: NavItem[] = [
     ]
   },
   { name: 'Profile', href: '/profile', icon: UserCog },
-  { 
-    name: 'Settings', 
+  {
+    name: 'Settings',
     icon: Settings,
     children: [
       { name: 'General', href: '/settings', icon: Settings },
@@ -148,7 +147,7 @@ function NavItemComponent({ item, isOpen, level = 0 }: NavItemComponentProps) {
 
   const hasChildren = item.children && item.children.length > 0;
   const isActive = item.href ? location.pathname === item.href : false;
-  const hasActiveChild = item.children?.some(child => 
+  const hasActiveChild = item.children?.some(child =>
     child.href && location.pathname.startsWith(child.href)
   );
 
@@ -256,7 +255,7 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
     <>
       {/* Sidebar backdrop for mobile */}
       {isOpen && (
-        <div 
+        <div
           className="fixed inset-0 z-20 bg-black/50 lg:hidden"
           onClick={onToggle}
         />
@@ -282,7 +281,7 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
               </div>
             )}
           </div>
-          
+
           {/* Toggle button - desktop only */}
           <Button
             variant="ghost"

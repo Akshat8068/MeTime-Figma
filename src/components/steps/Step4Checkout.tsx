@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CreditCard, MapPin, Calendar } from "lucide-react";
 import OnboardingLayout from "../../layout/OnboardingLayout";
-import { Button } from "../UI/button";
+import { Button } from "../ui/button";
 import PaymentModal from "../Model/PaymentModal";
 import type { PaymentMethod } from "../Model/PaymentModal";
 import { weekDates, professionals, servicesByCategory } from "./onboardingData";

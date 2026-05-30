@@ -4,8 +4,8 @@ import { ArrowRight } from "lucide-react";
 import nailMain from "../../assets/onBoarding/nail/main.png";
 import OnboardingLayout from "../../layout/OnboardingLayout";
 import { servicesByCategory, type Service as ServiceType } from "../../components/steps/onboardingData";
-import { Card, CardContent } from "@/components/UI/card";
-import { Button } from "@/components/UI/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { useBooking } from "../../context/BookingContext";
 
 const Service = () => {

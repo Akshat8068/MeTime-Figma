@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import onboardingImg from "../../assets/onBoarding/onBoarding.png";
-import { Button } from "@/components/UI/button";
+import { Button } from "@/components/ui/button";
 const MeOnboarding = () => {
     const navigate = useNavigate();
 

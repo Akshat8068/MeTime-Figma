@@ -1,45 +1,49 @@
 import { Routes, Route } from "react-router-dom";
-import MeOnboarding from "./pages/onboarding/MeOnboarding";
-import Notifications from "./pages/Notifications";
-import NotFound from "./pages/NotFound";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Register from "./pages/auth/Register";
-import Login from "./pages/auth/Login";
+import { lazy, Suspense } from "react";
 import AuthLayout from "./layout/AuthLayout";
-import ProfessionalPage from "./pages/booking/Professional";
-import BookAppointment from "./pages/booking/BookAppointment";
-import Checkout from "./pages/checkout/Checkout";
-import AddNewCard from "./pages/checkout/AddNewCard";
-import EnterCode from "./pages/auth/EnterCode";
 import { ProtectedRoute } from "./components/common/ProtectedRoute";
-import Service from "./pages/services/Service";
-import Services from "./pages/services/Services";
+
+const MeOnboarding = lazy(() => import("./pages/onboarding/MeOnboarding"));
+const Notifications = lazy(() => import("./pages/Notifications"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Home = lazy(() => import("./pages/Home"));
+const About = lazy(() => import("./pages/About"));
+const Register = lazy(() => import("./pages/auth/Register"));
+const Login = lazy(() => import("./pages/auth/Login"));
+const ProfessionalPage = lazy(() => import("./pages/booking/Professional"));
+const BookAppointment = lazy(() => import("./pages/booking/BookAppointment"));
+const Checkout = lazy(() => import("./pages/checkout/Checkout"));
+const AddNewCard = lazy(() => import("./pages/checkout/AddNewCard"));
+const EnterCode = lazy(() => import("./pages/auth/EnterCode"));
+const Service = lazy(() => import("./pages/services/Service"));
+const Services = lazy(() => import("./pages/services/Services"));
 
 const App = () => {
   return (
-    <Routes>
-      <Route element={<AuthLayout />}>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/enter-code" element={<EnterCode />} />
+    <Suspense fallback={<div>Loading...</div>}>
+      <Routes>
+        <Route element={<AuthLayout />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/enter-code" element={<EnterCode />} />
+        </Route>
 
-      </Route>
-      <Route path="/" element={<MeOnboarding />} />
-      <Route element={<ProtectedRoute />}>
-        <Route path="/home" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/service" element={<Service />} />
-        <Route path="/notifications" element={<Notifications />} />
-        <Route path="/book-appointments" element={<ProfessionalPage />} />
-        <Route path="/book-appointment" element={<BookAppointment />} />
-        <Route path="/checkout" element={<Checkout />} />
-        <Route path="/add-new-card" element={<AddNewCard />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+        <Route path="/" element={<MeOnboarding />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="/home" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/service" element={<Service />} />
+          <Route path="/notifications" element={<Notifications />} />
+          <Route path="/book-appointments" element={<ProfessionalPage />} />
+          <Route path="/book-appointment" element={<BookAppointment />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/add-new-card" element={<AddNewCard />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </Suspense>
   );
 };
-
-export default App;
+export default App

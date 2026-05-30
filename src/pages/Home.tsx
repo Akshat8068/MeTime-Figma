@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useDebounce } from "../hooks/useDebounce";
 import { Menu, Search, Bell } from "lucide-react";
 import { Link } from "react-router-dom";
 import CancelModal from "../components/Model/CancelModal";
-import { Card, CardContent } from "../components/UI/card";
-import ServiceCard from "../components/UI/ServiceCard";
+import { Card, CardContent } from "../components/ui/card";
+import ServiceCard from "../components/ui/ServiceCard";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode } from "swiper/modules";
 import "swiper/css";
@@ -57,6 +58,14 @@ const Home = () => {
     const [activeTab, setActiveTab] = useState("Recommended");
     const [cancelId, setCancelId] = useState<number | null>(null);
     const [appointments, setAppointments] = useState<Appointment[]>(upcomingAppointments);
+    const [searchQuery, setSearchQuery] = useState("");
+    const debouncedSearch = useDebounce(searchQuery, 500);
+
+    useEffect(() => {
+        if (debouncedSearch) {
+            console.log("Debounced search query:", debouncedSearch);
+        }
+    }, [debouncedSearch]);
 
     const handleConfirmCancel = () => {
         setAppointments((prev) => prev.filter((a) => a.id !== cancelId));
@@ -87,6 +96,8 @@ const Home = () => {
                     <input
                         type="text"
                         placeholder="Search"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
                         className="bg-transparent text-sm lg:text-base text-gray-700 placeholder-gray-400 outline-none w-full"
                     />
                 </div>

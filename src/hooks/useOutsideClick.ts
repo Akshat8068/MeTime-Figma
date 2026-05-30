@@ -1,4 +1,4 @@
-import { useEffect, useRef, RefObject, useState, useCallback } from 'react';
+import { useEffect, useRef, type RefObject, useState, useCallback } from 'react';
 
 /**
  * Custom hook that detects clicks outside of a specified element.
@@ -11,7 +11,7 @@ import { useEffect, useRef, RefObject, useState, useCallback } from 'react';
 export function useOutsideClick<T extends HTMLElement = HTMLElement>(
   handler: (event: MouseEvent | TouchEvent) => void,
   active: boolean = true
-): RefObject<T> {
+): RefObject<T | null> {
   const ref = useRef<T>(null);
 
   useEffect(() => {
@@ -83,21 +83,21 @@ export function useToggleWithOutsideClick<T extends HTMLElement = HTMLElement>(
   initialState: boolean = false
 ) {
   const [isOpen, setIsOpen] = useState(initialState);
-  
+
   const toggle = useCallback(() => {
     setIsOpen(prev => !prev);
   }, []);
-  
+
   const close = useCallback(() => {
     setIsOpen(false);
   }, []);
-  
+
   const open = useCallback(() => {
     setIsOpen(true);
   }, []);
-  
+
   const ref = useOutsideClick<T>(close, isOpen);
-  
+
   return {
     isOpen,
     toggle,

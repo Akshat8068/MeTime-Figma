@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import OnboardingLayout from "../../layout/OnboardingLayout";
 import { professionals, specialtyByCategory, professionalImg, type Professional } from "../../components/steps/onboardingData";
 import { useBooking } from "../../context/BookingContext";
-import { Card, CardContent } from "@/components/UI/card";
-import { Button } from "@/components/UI/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 const ProfessionalPage = () => {
     const navigate = useNavigate();

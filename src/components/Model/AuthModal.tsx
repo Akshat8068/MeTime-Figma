@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Button } from "../UI/button";
+import { Button } from "../ui/button";
 
 interface AuthModalProps {
     open: boolean;

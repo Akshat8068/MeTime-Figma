@@ -7,8 +7,6 @@ import {
   Eye,
   EyeOff,
   Calendar,
-  Upload,
-  Check,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -70,7 +68,7 @@ export interface FieldConfig<T extends FieldValues> {
 export interface FormConfig<T extends FieldValues> {
   fields: FieldConfig<T>[];
   defaultValues?: DefaultValues<T>;
-  validation?: z.ZodSchema<T>;
+  validation?: z.ZodSchema;
   onSubmit: (data: T) => Promise<void> | void;
   onCancel?: () => void;
   submitText?: string;
@@ -115,7 +113,7 @@ function renderField<T extends FieldValues>(
   field: any,
   fieldState: any
 ) {
-  const { type, placeholder, options, multiple, accept, maxFiles, rows, min, max, step, render } = fieldConfig;
+  const { type, placeholder, options, accept, maxFiles, rows, min, max, step, render } = fieldConfig;
 
   if (render) {
     return render(field, fieldState);
@@ -290,7 +288,7 @@ export function FormBuilder<T extends FieldValues>({
 }: FormConfig<T>) {
   const methods = useForm<T>({
     defaultValues,
-    resolver: validation ? zodResolver(validation) : undefined,
+    resolver: validation ? zodResolver(validation as any) : undefined,
   });
 
   const {
@@ -298,7 +296,6 @@ export function FormBuilder<T extends FieldValues>({
     handleSubmit,
     formState: { errors, isSubmitting },
     watch,
-    reset,
   } = methods;
 
   const watchedValues = watch();
@@ -338,7 +335,7 @@ export function FormBuilder<T extends FieldValues>({
   return (
     <FormProvider {...methods}>
       <form
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit as any)}
         className={cn('space-y-6', className)}
       >
         <div

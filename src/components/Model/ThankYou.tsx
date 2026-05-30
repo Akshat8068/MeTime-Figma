@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Heart } from "lucide-react";
-import { Button } from "../UI/button";
+import { Button } from "../ui/button";
 
 interface ThankYouProps {
     dateLabel: string;

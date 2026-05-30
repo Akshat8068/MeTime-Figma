@@ -1,5 +1,5 @@
 import { Clock } from "lucide-react";
-import { Card, CardContent, CardTitle, CardDescription } from "@/components/UI/card";
+import { Card, CardContent, CardTitle, CardDescription } from "@/components/ui/card";
 
 interface ServiceCardProps {
     name: string;

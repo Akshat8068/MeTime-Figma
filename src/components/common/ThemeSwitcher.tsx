@@ -15,7 +15,7 @@ import {
   DropdownMenuSubTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useTheme } from '@/theme/ThemeProvider';
-import { ThemeMode } from '@/types';
+import type { Theme, ThemeMode } from '@/types';
 
 const themeModeIcons = {
   light: Sun,
@@ -27,7 +27,7 @@ export function ThemeSwitcher() {
   const { t } = useTranslation();
   const { theme, themeMode, availableThemes, setTheme, setThemeMode } = useTheme();
 
-  const currentIcon = themeModeIcons[themeMode];
+  const currentIcon = themeModeIcons[themeMode as keyof typeof themeModeIcons];
 
   return (
     <DropdownMenu>
@@ -40,7 +40,7 @@ export function ThemeSwitcher() {
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel>Theme Settings</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        
+
         {/* Theme Mode Selection */}
         <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
           Mode
@@ -59,9 +59,9 @@ export function ThemeSwitcher() {
             </DropdownMenuItem>
           );
         })}
-        
+
         <DropdownMenuSeparator />
-        
+
         {/* Theme Selection */}
         <DropdownMenuSub>
           <DropdownMenuSubTrigger className="flex items-center gap-2">
@@ -69,7 +69,7 @@ export function ThemeSwitcher() {
             Theme Style
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
-            {availableThemes.map((availableTheme) => (
+            {availableThemes.map((availableTheme: Theme) => (
               <DropdownMenuItem
                 key={availableTheme.id}
                 onClick={() => setTheme(availableTheme)}

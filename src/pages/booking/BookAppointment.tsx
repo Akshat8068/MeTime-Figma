@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { Button } from "../../components/UI/button";
-import PageHeader from "../../components/UI/PageHeader";
+import { Button } from "../../components/ui/button";
+import PageHeader from "../../components/ui/PageHeader";
 import { specialtyByCategory, professionalImg, professionals, weekDates, ALL_SLOTS } from "../../components/steps/onboardingData";
 import { useBooking } from "../../context/BookingContext";
 

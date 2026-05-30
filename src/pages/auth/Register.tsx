@@ -12,9 +12,9 @@ import {
     DropdownMenuTrigger,
     DropdownMenuContent,
     DropdownMenuItem,
-} from '@/components/UI/dropdown-menu'
+} from '@/components/ui/dropdown-menu'
 import { useFormContext } from 'react-hook-form'
-import PageHeader from '@/components/UI/PageHeader'
+import PageHeader from '@/components/ui/PageHeader'
 import countries from '@/data/countries'
 
 

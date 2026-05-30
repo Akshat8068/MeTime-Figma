@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CreditCard, MapPin, Calendar } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import OnboardingLayout from "../../layout/OnboardingLayout";
-import { Button } from "../../components/UI/button";
+import { Button } from "../../components/ui/button";
 import PaymentModal from "../../components/Model/PaymentModal";
 import ThankYou from "../../components/Model/ThankYou";
 import type { PaymentMethod } from "../../components/Model/PaymentModal";

@@ -1,8 +1,6 @@
 import { Toaster as HotToaster } from 'react-hot-toast';
-import { useTheme } from '@/theme/ThemeProvider';
 
 export function Toaster() {
-  const { theme } = useTheme();
 
   return (
     <HotToaster

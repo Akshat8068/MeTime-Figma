@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/UI/tabs";
-import { Card, CardContent } from "@/components/UI/card";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Card, CardContent } from "@/components/ui/card";
 import CancelModal from "@/components/Model/CancelModal";
-import PageHeader from "@/components/UI/PageHeader";
+import PageHeader from "@/components/ui/PageHeader";
 
 interface Booking {
     id: number;

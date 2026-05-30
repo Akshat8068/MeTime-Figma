@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
-import { Button } from "../UI/button";
-import PageHeader from "../UI/PageHeader";
+import { Button } from "../ui/button";
+import PageHeader from "../ui/PageHeader";
 import { specialtyByCategory, professionalImg, professionals, weekDates, ALL_SLOTS } from "./onboardingData";
 
 interface Step4DateTimeProps {
